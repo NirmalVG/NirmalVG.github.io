@@ -23,20 +23,20 @@ const siteUrl = "https://nirmalvg.github.io"
 const ogImageUrl = `${siteUrl}/og-image.jpg`
 
 export const metadata: Metadata = {
-  title: "Nirmal V G | React.js / Next.js Developer — TypeScript · Tailwind CSS · TanStack Query",
+  title: "Nirmal V G | Applied AI Engineer — Next.js · FastAPI · PostgreSQL",
   description:
-    "Portfolio of Nirmal V G — React.js and Next.js Developer with nearly 2 years of professional experience building fast, scalable production web applications with React, Next.js (App Router) and TypeScript.",
+    "Portfolio of Nirmal V G — Applied AI Engineer building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. Experienced in RAG pipelines, LLM integration, and full-stack AI product development.",
   keywords: [
     "Nirmal V G",
-    "React Developer",
-    "Next.js Developer",
-    "React.js",
+    "Applied AI Engineer",
+    "AI Engineer",
     "Next.js",
-    "Tailwind CSS",
-    "TanStack Query",
-    "Frontend Developer",
-    "Full Stack Developer",
-    "Next.js",
+    "FastAPI",
+    "PostgreSQL",
+    "RAG",
+    "LLM Integration",
+    "Full Stack AI",
+    "Python",
     "TypeScript",
     "Portfolio",
     "Kerala",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Nirmal V G | React.js / Next.js Developer",
+    title: "Nirmal V G | Applied AI Engineer",
     description:
-      "Building fast, scalable production web applications with React, Next.js (App Router) and TypeScript. 13+ client projects delivered across healthcare, real estate, e-commerce & construction.",
+      "Building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. RAG pipelines, LLM integration, and full-stack AI products.",
     url: siteUrl,
     siteName: "Nirmal V G — Portfolio",
     locale: "en_US",
@@ -65,15 +65,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Nirmal V G — React.js / Next.js Developer Portfolio",
+        alt: "Nirmal V G — Applied AI Engineer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nirmal V G | React.js / Next.js Developer",
+    title: "Nirmal V G | Applied AI Engineer",
     description:
-      "Building fast, scalable production web applications with React, Next.js (App Router) and TypeScript. 13+ client projects delivered across healthcare, real estate, e-commerce & construction.",
+      "Building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. RAG pipelines, LLM integration, and full-stack AI products.",
     images: [ogImageUrl],
   },
   other: {

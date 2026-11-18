@@ -13,11 +13,11 @@ const features = [
 
 const techStack = [
   "React",
-  "Vite",
-  "FastAPI",
+  "Node.js",
   "Gemini Vision",
-  "MySQL",
+  "OAuth",
   "Netlify",
+  "Render",
 ]
 
 const signalFeatures = [

@@ -26,8 +26,8 @@ export default function Footer() {
           Let&apos;s Connect
         </h2>
         <p className="text-theme-secondary text-sm sm:text-base mb-10 leading-relaxed max-w-md mx-auto break-words">
-          Open to exciting opportunities, collaborations, and conversations
-          about building great software.
+          Open to Applied AI Engineer roles and collaborations around building
+          AI-powered products with Next.js, FastAPI, and PostgreSQL.
         </p>
 
         <motion.div

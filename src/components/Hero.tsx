@@ -98,12 +98,12 @@ export default function Hero() {
           variants={itemVariants}
           className="font-[var(--font-outfit)] text-lg sm:text-2xl md:text-3xl font-medium text-theme-primary mb-4 tracking-wide"
         >
-          React.js / Next.js Developer —{" "}
-          <span className="text-neon-cyan">TypeScript</span>{" "}
+          Applied AI Engineer —{" "}
+          <span className="text-neon-cyan">Next.js</span>{" "}
           <span className="text-theme-tertiary">·</span>{" "}
-          <span className="text-neon-purple">Tailwind CSS</span>{" "}
+          <span className="text-neon-purple">FastAPI</span>{" "}
           <span className="text-theme-tertiary">·</span>{" "}
-          <span className="text-neon-pink">TanStack Query</span>
+          <span className="text-neon-pink">PostgreSQL</span>
         </motion.h2>
 
         {/* Subheadline */}
@@ -111,12 +111,12 @@ export default function Hero() {
           variants={itemVariants}
           className="text-base sm:text-lg text-theme-secondary max-w-2xl mx-auto mb-6 leading-relaxed"
         >
-          React.js and Next.js Developer with nearly 2 years of professional
-          experience building fast, scalable production web applications.
-          Delivered 13+ client projects across healthcare, real estate,
-          e-commerce and construction. Since mid-2024, building full-stack AI
-          products and using AI-assisted workflows to ship frontend features
-          faster.
+          Applied AI Engineer who turns LLMs into working products. Built and
+          deployed RAG systems, agentic workflows, and AI-integrated
+          applications end to end. Nearly 2 years of earlier professional
+          experience shipping production Next.js and React applications for 13+
+          clients — can own an AI feature from the model call to the user
+          interface.
         </motion.p>
 
         {/* Location & Contact */}
