@@ -2,46 +2,58 @@
 
 import React, { useMemo, useEffect, useRef } from "react"
 import { motion, useAnimate } from "framer-motion"
-import { useHandTracking } from "./HandTrackingProvider"
 
 interface Skill {
   name: string
   color: string
-  category: "frontend" | "backend" | "database" | "cloud" | "ai"
+  category:
+    | "frontend"
+    | "state"
+    | "ai"
+    | "ai-engineering"
+    | "backend"
+    | "cloud"
 }
 
 const skills: Skill[] = [
-  // AI & LLM Engineering (lead category for Applied AI Engineer)
-  { name: "RAG Pipelines", color: "#8b5cf6", category: "ai" },
-  { name: "Embeddings & Semantic Search", color: "#a855f7", category: "ai" },
-  { name: "LLM Integration", color: "#f97316", category: "ai" },
-  { name: "Gemini API", color: "#06b6d4", category: "ai" },
-  { name: "Groq API", color: "#7c3aed", category: "ai" },
-  { name: "OpenRouter API", color: "#10b981", category: "ai" },
-  { name: "Cursor AI", color: "#8b5cf6", category: "ai" },
-  { name: "Claude Code", color: "#8b5cf6", category: "ai" },
-  { name: "AGENTS.md Workflows", color: "#a855f7", category: "ai" },
-  // Backend & Databases (core stack)
-  { name: "FastAPI (Python)", color: "#10b981", category: "backend" },
-  { name: "Node.js", color: "#10b981", category: "backend" },
-  { name: "Express.js", color: "#10b981", category: "backend" },
-  { name: "REST API Design", color: "#3b82f6", category: "backend" },
-  { name: "Prisma ORM", color: "#a855f7", category: "backend" },
-  { name: "PostgreSQL", color: "#3b82f6", category: "database" },
-  { name: "Supabase (pgvector)", color: "#10b981", category: "database" },
-  { name: "MongoDB", color: "#10b981", category: "database" },
   // Frontend
-  { name: "Next.js (App Router)", color: "#a855f7", category: "frontend" },
   { name: "React.js", color: "#06b6d4", category: "frontend" },
+  { name: "Next.js (App Router)", color: "#a855f7", category: "frontend" },
   { name: "TypeScript", color: "#3b82f6", category: "frontend" },
   { name: "JavaScript (ES6+)", color: "#f59e0b", category: "frontend" },
   { name: "HTML5", color: "#f97316", category: "frontend" },
   { name: "Tailwind CSS", color: "#06b6d4", category: "frontend" },
+  { name: "SCSS/SASS", color: "#ec4899", category: "frontend" },
   { name: "ShadCN/UI", color: "#a855f7", category: "frontend" },
-  { name: "TanStack Query", color: "#ec4899", category: "frontend" },
-  { name: "SWR", color: "#3b82f6", category: "frontend" },
-  { name: "Zustand", color: "#06b6d4", category: "frontend" },
-  { name: "Redux Toolkit", color: "#7c3aed", category: "frontend" },
+  // State & Data Fetching
+  { name: "TanStack Query", color: "#ec4899", category: "state" },
+  { name: "SWR", color: "#3b82f6", category: "state" },
+  { name: "Redux Toolkit", color: "#7c3aed", category: "state" },
+  { name: "Zustand", color: "#06b6d4", category: "state" },
+  { name: "REST API Integration", color: "#ec4899", category: "state" },
+  // AI Integration
+  { name: "LLM Integration", color: "#f97316", category: "ai" },
+  { name: "RAG", color: "#8b5cf6", category: "ai" },
+  { name: "Embeddings & Semantic Retrieval", color: "#a855f7", category: "ai" },
+  { name: "Gemini API", color: "#06b6d4", category: "ai" },
+  { name: "Groq API", color: "#7c3aed", category: "ai" },
+  { name: "OpenRouter API", color: "#10b981", category: "ai" },
+  // AI-Assisted Engineering
+  { name: "Cursor", color: "#8b5cf6", category: "ai-engineering" },
+  { name: "Claude Code", color: "#a855f7", category: "ai-engineering" },
+  {
+    name: "AGENTS.md Workflows",
+    color: "#ec4899",
+    category: "ai-engineering",
+  },
+  // Backend & Databases
+  { name: "Node.js", color: "#10b981", category: "backend" },
+  { name: "Express.js", color: "#10b981", category: "backend" },
+  { name: "FastAPI (Python)", color: "#10b981", category: "backend" },
+  { name: "Prisma ORM", color: "#a855f7", category: "backend" },
+  { name: "PostgreSQL", color: "#3b82f6", category: "backend" },
+  { name: "MongoDB", color: "#10b981", category: "backend" },
+  { name: "Supabase (pgvector)", color: "#10b981", category: "backend" },
   // Cloud & Tooling
   { name: "Vercel", color: "#a855f7", category: "cloud" },
   { name: "Netlify", color: "#06b6d4", category: "cloud" },
@@ -52,25 +64,23 @@ const skills: Skill[] = [
 ]
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
-  ai: { label: "AI Engineering & LLMs", color: "#8b5cf6" },
-  backend: { label: "Backend", color: "#10b981" },
-  database: { label: "Databases", color: "#3b82f6" },
   frontend: { label: "Frontend", color: "#06b6d4" },
+  state: { label: "State & Data Fetching", color: "#ec4899" },
+  ai: { label: "AI Integration", color: "#8b5cf6" },
+  "ai-engineering": { label: "AI-Assisted Engineering", color: "#a855f7" },
+  backend: { label: "Backend & Databases", color: "#10b981" },
   cloud: { label: "Cloud & Tooling", color: "#f97316" },
 }
 
 function SkillTag({
   skill,
   index,
-  handTrackingEnabled,
 }: {
   skill: Skill
   index: number
-  handTrackingEnabled: boolean
 }) {
   const [scope, animate] = useAnimate()
   const hasStartedRef = useRef(false)
-  const animationRef = useRef<any>(null)
 
   const params = useMemo(
     () => ({
@@ -83,24 +93,10 @@ function SkillTag({
   )
 
   useEffect(() => {
-    // Stop floating animation when hand tracking is enabled
-    if (handTrackingEnabled) {
-      if (animationRef.current) {
-        animationRef.current.stop?.()
-        animationRef.current = null
-      }
-      // Reset transform to neutral position
-      if (scope.current) {
-        scope.current.style.transform = "none"
-      }
-      return
-    }
-
-    // Start floating animation only when hand tracking is off
     if (hasStartedRef.current) return
     hasStartedRef.current = true
     const timeout = setTimeout(() => {
-      animationRef.current = animate(
+      animate(
         scope.current,
         {
           y: [0, -params.floatY, params.floatY * 0.3, 0],
@@ -114,33 +110,7 @@ function SkillTag({
       )
     }, params.delay * 1000)
     return () => clearTimeout(timeout)
-  }, [animate, scope, params, handTrackingEnabled])
-
-  // When hand tracking is on, render without Framer Motion animations
-  if (handTrackingEnabled) {
-    return (
-      <div ref={scope} className="relative group cursor-default">
-        <span
-          className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium backdrop-blur-xl border transition-all duration-300"
-          style={{
-            background: `${skill.color}08`,
-            borderColor: `${skill.color}20`,
-            color: `${skill.color}dd`,
-            boxShadow: `0 0 10px ${skill.color}10`,
-          }}
-        >
-          <span
-            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-            style={{
-              background: skill.color,
-              boxShadow: `0 0 6px ${skill.color}80`,
-            }}
-          />
-          {skill.name}
-        </span>
-      </div>
-    )
-  }
+  }, [animate, scope, params])
 
   return (
     <motion.div
@@ -195,45 +165,33 @@ function SkillTag({
 }
 
 export default function SkillNebula() {
-  const { handTrackingEnabled } = useHandTracking()
-
-  const HeadingWrapper = handTrackingEnabled ? "div" : motion.div
-  const headingProps = handTrackingEnabled
-    ? { className: "text-center mb-8" }
-    : {
-        className: "text-center mb-8",
-        initial: { opacity: 0, y: 30 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true },
-        transition: { duration: 0.7 },
-      }
-
-  const LegendWrapper = handTrackingEnabled ? "div" : motion.div
-  const legendProps = handTrackingEnabled
-    ? { className: "flex justify-center gap-3 sm:gap-6 mb-14 flex-wrap" }
-    : {
-        className: "flex justify-center gap-3 sm:gap-6 mb-14 flex-wrap",
-        initial: { opacity: 0 },
-        whileInView: { opacity: 1 },
-        viewport: { once: true },
-        transition: { delay: 0.3 },
-      }
-
   return (
     <section
       id="skills"
       className="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden"
     >
-      <HeadingWrapper {...(headingProps as any)}>
+      <motion.div
+        className="text-center mb-8"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+      >
         <span className="text-xs tracking-[0.3em] uppercase text-neon-pink/70 font-medium">
           Tech Arsenal
         </span>
         <h2 className="font-[var(--font-outfit)] text-4xl sm:text-5xl font-bold mt-3 gradient-text">
           Skills
         </h2>
-      </HeadingWrapper>
+      </motion.div>
 
-      <LegendWrapper {...(legendProps as any)}>
+      <motion.div
+        className="flex justify-center gap-3 sm:gap-6 mb-14 flex-wrap"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.3 }}
+      >
         {Object.entries(categoryLabels).map(([key, val]) => (
           <div
             key={key}
@@ -249,7 +207,7 @@ export default function SkillNebula() {
             {val.label}
           </div>
         ))}
-      </LegendWrapper>
+      </motion.div>
 
       <div className="max-w-5xl mx-auto relative min-h-[300px] flex items-center justify-center">
         <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
@@ -258,7 +216,6 @@ export default function SkillNebula() {
               key={skill.name}
               skill={skill}
               index={index}
-              handTrackingEnabled={handTrackingEnabled}
             />
           ))}
         </div>

@@ -69,14 +69,14 @@ const svg = `<svg width="${WIDTH}" height="${HEIGHT}" xmlns="http://www.w3.org/2
   
   <text x="80" y="300" fill="url(#nameGrad)" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-1">Nirmal V G</text>
   
-  <text x="82" y="358" fill="rgba(255,255,255,0.92)" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">React.js / Next.js Developer</text>
+  <text x="82" y="358" fill="rgba(255,255,255,0.92)" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="600">React / Next.js Frontend Engineer</text>
   
   <text x="82" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">
     <tspan fill="#22d3ee">TypeScript</tspan>
     <tspan fill="rgba(255,255,255,0.25)" dx="6">&#183;</tspan>
-    <tspan fill="#c084fc" dx="6">Tailwind CSS</tspan>
+    <tspan fill="#c084fc" dx="6">Next.js App Router</tspan>
     <tspan fill="rgba(255,255,255,0.25)" dx="6">&#183;</tspan>
-    <tspan fill="#f472b6" dx="6">TanStack Query</tspan>
+    <tspan fill="#f472b6" dx="6">AI-Integrated Web Apps</tspan>
   </text>
   
   <text x="1010" y="598" fill="rgba(255,255,255,0.3)" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500">nirmalvg.github.io</text>

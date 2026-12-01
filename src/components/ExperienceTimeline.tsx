@@ -18,17 +18,22 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    company: "Independent Developer",
-    role: "Full-Stack AI Products & Academic Upskilling",
+    company: "Independent AI Product Development",
+    role: "Full-Stack AI & Next.js Products",
     period: "Jul 2024 — Present",
     location: "Thrissur, Kerala",
     description: [
-      "Built Signal, a full-stack AI developer workspace for codebase Q&A using RAG with code citations, Next.js 16 frontend with Tailwind CSS v4, shadcn/ui, Zustand and TanStack Query v5, and a FastAPI backend with tree-sitter, Supabase pgvector, and Groq.",
-      "Built Skin Lens, a full-stack AI cosmetic ingredient analyzer using Gemini Vision for OCR, with OAuth authentication, ingredient safety scoring, and quiz-based skin profiling.",
-      "Pursuing a BCA at Amity University Online, formalizing software engineering and systems fundamentals.",
-      "Adopted AI-assisted engineering workflows (Cursor AI, Claude Code, AGENTS.md-driven agentic workflows) to ship features faster without compromising code quality.",
+      "Built and deployed two full-stack AI products, Signal (RAG-based codebase Q&A) and Skin Lens (Gemini Vision ingredient analysis), from frontend to backend to hosting.",
+      "Built the frontends in Next.js and TypeScript with Tailwind, shadcn/ui, Zustand and TanStack Query.",
+      "Built RAG backends in FastAPI and Python: code parsing and chunking, embeddings, and semantic retrieval with Supabase pgvector, with answers from Groq-hosted LLMs.",
+      "Used Cursor and Claude Code with AGENTS.md-driven workflows to ship features faster while keeping code reviewed and tested.",
     ],
-    highlights: ["Next.js 16", "FastAPI", "RAG", "AI-Assisted Engineering"],
+    highlights: [
+      "Next.js & TypeScript",
+      "TanStack Query & Zustand",
+      "FastAPI & pgvector",
+      "Cursor & Claude Code",
+    ],
     projects: "Signal · Skin Lens",
     color: "#ec4899",
     icon: "🧠",
@@ -53,7 +58,7 @@ const experiences: Experience[] = [
   {
     company: "Webandcrafts",
     role: "Jr React Developer",
-    period: "Sept 2022 — Mar 2024",
+    period: "Sep 2022 — Mar 2024",
     location: "Thrissur, Kerala",
     description: [
       "Contributed to 10+ client projects across healthcare, real estate, construction, and retail sectors.",
@@ -69,10 +74,10 @@ const experiences: Experience[] = [
   {
     company: "Spectrum Softtech Solution Pvt Ltd",
     role: "MERN Stack Development Trainee",
-    period: "Sept 2021 — Feb 2022",
+    period: "Sep 2021 — Feb 2022",
     location: "Kochi, Kerala",
     description: [
-      "Completed 6-month intensive training in full-stack web development covering HTML, CSS, JavaScript, Bootstrap, jQuery, React.js, Node.js, Express, and MongoDB.",
+      "Completed 6-month intensive training in full-stack web development covering HTML, CSS, JavaScript, Bootstrap, JQuery, React.js, Node.js, Express, and MongoDB.",
       "Built and deployed multiple training projects applying REST API design and component-based architecture.",
     ],
     highlights: ["MERN Stack", "REST API", "MongoDB"],

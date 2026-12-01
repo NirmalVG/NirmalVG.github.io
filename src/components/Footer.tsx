@@ -26,8 +26,8 @@ export default function Footer() {
           Let&apos;s Connect
         </h2>
         <p className="text-theme-secondary text-sm sm:text-base mb-10 leading-relaxed max-w-md mx-auto break-words">
-          Open to Applied AI Engineer roles and collaborations around building
-          AI-powered products with Next.js, FastAPI, and PostgreSQL.
+          Open to React / Next.js Frontend Engineer roles and collaborations
+          building TypeScript web applications and AI-integrated products.
         </p>
 
         <motion.div
@@ -128,10 +128,12 @@ export default function Footer() {
             <div className="glass px-3 sm:px-4 py-2 rounded-lg inline-flex items-center gap-2 text-xs text-theme-tertiary flex-wrap break-words">
               <span className="text-sm">🎓</span>
               <span>
-                <span className="text-theme-secondary font-medium">BCA</span> — Amity
-                University Online
+                <span className="text-theme-secondary font-medium">
+                  Bachelor of Computer Application (Computer Science)
+                </span>{" "}
+                — Amity University Online
                 <span className="text-theme-tertiary ml-1.5">
-                  July 2024 – Present
+                  Jul 2024 – Present
                 </span>
               </span>
             </div>

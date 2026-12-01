@@ -98,12 +98,11 @@ export default function Hero() {
           variants={itemVariants}
           className="font-[var(--font-outfit)] text-lg sm:text-2xl md:text-3xl font-medium text-theme-primary mb-4 tracking-wide"
         >
-          Applied AI Engineer —{" "}
-          <span className="text-neon-cyan">Next.js</span>{" "}
-          <span className="text-theme-tertiary">·</span>{" "}
-          <span className="text-neon-purple">FastAPI</span>{" "}
-          <span className="text-theme-tertiary">·</span>{" "}
-          <span className="text-neon-pink">PostgreSQL</span>
+          <span className="text-neon-cyan">React / Next.js</span> Frontend
+          Engineer <span className="text-theme-tertiary">|</span>{" "}
+          <span className="text-neon-purple">TypeScript</span>{" "}
+          <span className="text-theme-tertiary">|</span>{" "}
+          <span className="text-neon-pink">AI-Integrated Web Apps</span>
         </motion.h2>
 
         {/* Subheadline */}
@@ -111,12 +110,15 @@ export default function Hero() {
           variants={itemVariants}
           className="text-base sm:text-lg text-theme-secondary max-w-2xl mx-auto mb-6 leading-relaxed"
         >
-          Applied AI Engineer who turns LLMs into working products. Built and
-          deployed RAG systems, agentic workflows, and AI-integrated
-          applications end to end. Nearly 2 years of earlier professional
-          experience shipping production Next.js and React applications for 13+
-          clients — can own an AI feature from the model call to the user
-          interface.
+          Frontend engineer with nearly 2 years of professional experience
+          shipping production React and Next.js (App Router) applications in
+          TypeScript, across 13+ client projects in healthcare, real estate,
+          e-commerce and construction. Strong in component architecture,
+          server-state management and API integration. Since mid-2024, I have
+          been building full-stack AI products end to end, including a RAG-based
+          codebase Q&amp;A workspace and a vision-powered ingredient analyzer,
+          and using AI-assisted workflows (Cursor, Claude Code) to ship features
+          faster without compromising code quality.
         </motion.p>
 
         {/* Location & Contact */}

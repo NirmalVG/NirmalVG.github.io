@@ -29,11 +29,13 @@ const signalFeatures = [
 
 const signalTechStack = [
   "Next.js 16",
+  "TypeScript",
   "Tailwind CSS v4",
   "shadcn/ui",
   "Zustand",
   "TanStack Query v5",
   "FastAPI",
+  "Python",
   "Supabase/pgvector",
   "Groq",
   "Vercel",
@@ -51,7 +53,7 @@ const clientProjects: Project[] = [
   {
     title: "Amritha Hospital",
     description:
-      "Multilingual language switching, SWR-based state management, API integration, and SEO optimization to improve search visibility.",
+      "Implemented multilingual language switching, SWR-based state management, API integration, and SEO optimization to improve search visibility and ranking.",
     tech: ["React.js", "SWR", "SEO", "i18n"],
     color: "#06b6d4",
     url: "https://www.amritahospitals.org/",
@@ -59,31 +61,15 @@ const clientProjects: Project[] = [
   {
     title: "Kent Construction",
     description:
-      "EMI calculator, SWR state management, and improved overall user experience with interactive financial tools.",
+      "Developed an EMI calculator, implemented SWR for state management, and improved overall user experience.",
     tech: ["React.js", "SWR", "API"],
     color: "#10b981",
     url: "https://www.kenthomes.in/",
   },
   {
-    title: "Yateem — E-commerce",
-    description:
-      "Choose Lens module using TanStack Query for efficient server-state management and bug fixes on the e-commerce platform.",
-    tech: ["Next.js 14", "TanStack Query", "TypeScript"],
-    color: "#a855f7",
-    url: "https://yateem.com/",
-  },
-  {
-    title: "Novvi Properties",
-    description:
-      "Advanced property search filters and enhanced interactive listings to effectively surface relevant property information.",
-    tech: ["Next.js", "TypeScript", "API"],
-    color: "#ec4899",
-    url: "https://www.novviproperties.com/",
-  },
-  {
     title: "Karbone",
     description:
-      "Dynamic search functionality and API integration for efficient product discovery and seamless UX.",
+      "Implemented dynamic search functionality and API integration for efficient product discovery.",
     tech: ["React.js", "API", "Search"],
     color: "#f97316",
     url: "https://www.karbone.com/",
@@ -91,10 +77,26 @@ const clientProjects: Project[] = [
   {
     title: "Zentral",
     description:
-      "Reusable Next.js components, real-time data API integration, and dynamic search for quick information access.",
+      "Built reusable Next.js components, integrated real-time data APIs, and implemented dynamic search functionality for quick information access.",
     tech: ["Next.js", "Real-time API", "ShadCN"],
     color: "#3b82f6",
     url: "https://zentral.world/",
+  },
+  {
+    title: "Yateem — E-commerce Platform",
+    description:
+      "Implemented the Choose Lens module using TanStack Query for efficient server-state management and bug fixes.",
+    tech: ["Next.js 14", "TanStack Query", "TypeScript"],
+    color: "#a855f7",
+    url: "https://yateem.com/",
+  },
+  {
+    title: "Novvi Properties",
+    description:
+      "Built advanced property search filters and enhanced interactive listings to effectively surface relevant property information.",
+    tech: ["Next.js", "TypeScript", "API"],
+    color: "#ec4899",
+    url: "https://www.novviproperties.com/",
   },
 ]
 
@@ -161,7 +163,7 @@ export default function ProjectShowcase() {
         transition={{ duration: 0.7 }}
       >
         <span className="text-xs tracking-[0.3em] uppercase text-neon-cyan/70 font-medium">
-          Featured Project
+          Featured Projects
         </span>
         <h2 className="font-[var(--font-outfit)] text-4xl sm:text-5xl font-bold mt-3 gradient-text">
           AI Project Showcase
@@ -371,9 +373,10 @@ export default function ProjectShowcase() {
                 A full-stack workspace where developers upload a codebase and
                 ask natural-language questions, answered through
                 retrieval-augmented generation (RAG) with code citations. Built
-                with a Next.js 16 frontend and a FastAPI backend using
-                tree-sitter for code parsing and Supabase pgvector for semantic
-                retrieval.
+                with a Next.js 16 and TypeScript frontend (Tailwind CSS,
+                shadcn/ui, Zustand, TanStack Query) and a FastAPI / Python
+                backend using tree-sitter, Supabase pgvector embeddings, and
+                Groq-hosted LLMs.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">

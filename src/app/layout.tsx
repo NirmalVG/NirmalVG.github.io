@@ -4,8 +4,6 @@ import Script from "next/script"
 import "./globals.css"
 import ThemeProvider from "@/components/ThemeProvider"
 import ThemeToggle from "@/components/ThemeToggle"
-import HandTrackingProvider from "@/components/HandTrackingProvider"
-import HandTrackingToggle from "@/components/HandTrackingToggle"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,21 +21,25 @@ const siteUrl = "https://nirmalvg.github.io"
 const ogImageUrl = `${siteUrl}/og-image.jpg`
 
 export const metadata: Metadata = {
-  title: "Nirmal V G | Applied AI Engineer — Next.js · FastAPI · PostgreSQL",
+  title:
+    "Nirmal V G | React / Next.js Frontend Engineer — TypeScript · AI-Integrated Web Apps",
   description:
-    "Portfolio of Nirmal V G — Applied AI Engineer building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. Experienced in RAG pipelines, LLM integration, and full-stack AI product development.",
+    "Portfolio of Nirmal V G — Frontend engineer with nearly 2 years of professional experience shipping production React and Next.js (App Router) applications in TypeScript across 13+ client projects, plus full-stack AI products built end to end.",
   keywords: [
     "Nirmal V G",
-    "Applied AI Engineer",
-    "AI Engineer",
+    "React / Next.js Frontend Engineer",
+    "Frontend Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "React.js",
     "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "TanStack Query",
+    "AI-Integrated Web Apps",
+    "RAG",
     "FastAPI",
     "PostgreSQL",
-    "RAG",
-    "LLM Integration",
-    "Full Stack AI",
-    "Python",
-    "TypeScript",
     "Portfolio",
     "Kerala",
   ],
@@ -52,9 +54,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Nirmal V G | Applied AI Engineer",
+    title: "Nirmal V G | React / Next.js Frontend Engineer",
     description:
-      "Building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. RAG pipelines, LLM integration, and full-stack AI products.",
+      "Shipping production React and Next.js (App Router) applications in TypeScript across 13+ client projects, and building full-stack AI products end to end.",
     url: siteUrl,
     siteName: "Nirmal V G — Portfolio",
     locale: "en_US",
@@ -65,15 +67,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Nirmal V G — Applied AI Engineer Portfolio",
+        alt: "Nirmal V G — React / Next.js Frontend Engineer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nirmal V G | Applied AI Engineer",
+    title: "Nirmal V G | React / Next.js Frontend Engineer",
     description:
-      "Building production AI-powered applications with Next.js, FastAPI, and PostgreSQL. RAG pipelines, LLM integration, and full-stack AI products.",
+      "Shipping production React and Next.js (App Router) applications in TypeScript across 13+ client projects, and building full-stack AI products end to end.",
     images: [ogImageUrl],
   },
   other: {
@@ -108,11 +110,8 @@ export default function RootLayout({
           strategy="beforeInteractive"
         >{`(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})()`}</Script>
         <ThemeProvider>
-          <HandTrackingProvider>
-            <ThemeToggle />
-            <HandTrackingToggle />
-            {children}
-          </HandTrackingProvider>
+          <ThemeToggle />
+          {children}
         </ThemeProvider>
       </body>
     </html>
